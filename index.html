@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe of Love ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #27001e, #8e0756, #d52b85);
+    color: white;
+}
+
+/* Opening screen */
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    background: radial-gradient(circle, #9c1765, #310020 75%);
+    transition: opacity 1s, transform 1s;
+}
+
+.intro.hide {
+    opacity: 0;
+    transform: scale(1.2);
+    pointer-events: none;
+}
+
+.small {
+    color: #ffc3e0;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 8vw, 65px);
+    text-shadow: 0 0 30px #ff6db5;
+}
+
+.big-heart {
+    font-size: 85px;
+    margin: 20px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.intro p {
+    color: #ffe0ef;
+    margin: 10px 0 30px;
+}
+
+button {
+    border: 1px solid #ffc2df;
+    background: linear-gradient(120deg, #ff4d9d, #b81775);
+    color: white;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 30px #ff4d9d80;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #ff8dc4;
+}
+
+/* Love screen */
+.love-screen {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    flex-direction: column;
+    justify-content: center;
+    gap: 13px;
+    background: radial-gradient(ellipse at center, #b21c71, #4a0034 85%);
+}
+
+.love-screen.active {
+    display: flex;
+}
+
+.heading {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 5vw, 42px);
+    color: #fff0f7;
+    text-shadow: 0 0 25px #ff8ec5;
+    z-index: 2;
+}
+
+.subheading {
+    text-align: center;
+    color: #ffc5e0;
+    font-size: 13px;
+    letter-spacing: 3px;
+    z-index: 2;
+}
+
+.marquee {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scroll 30s linear infinite;
+    font-size: clamp(17px, 3vw, 25px);
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 0 12px #ff9bc9;
+    padding: 5px 0;
+}
+
+.marquee:nth-child(even) {
+    animation-direction: reverse;
+    animation-duration: 38s;
+}
+
+.marquee span {
+    padding-right: 30px;
+}
+
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+.floating {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    opacity: .7;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: .8; }
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.footer {
+    text-align: center;
+    color: #ffd6e9;
+    font-size: 12px;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+@media(max-width:600px) {
+    .love-screen { gap: 17px; }
+    .marquee { font-size: 17px; }
+    .heading { font-size: 29px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+
+    <div class="small">A SPECIAL MESSAGE FOR YOU</div>
+
+    <h1>A Little Universe<br>of Love</h1>
+
+    <div class="big-heart">❤️‍🩹</div>
+
+    <p>Someone has something to tell you...</p>
+
+    <button onclick="openHeart()">
+        Open My Heart ♡
+    </button>
+
+</div>
+
+<div class="love-screen" id="loveScreen">
+
+    <div class="heading">사랑해, My Favourite Person 💗</div>
+
+    <div class="subheading">
+        INFINITE LOVE • ENDLESS HAPPINESS
+    </div>
+
+    <div id="messages"></div>
+
+    <div class="footer">
+        MADE WITH LOVE, JUST FOR YOU ♾️
+    </div>
+
+</div>
+
+<script>
+
+const messages = [
+    "I Love You! ❤️‍🩹",
+    "Soo Much! 🫶🏻💖",
+    "I Love You So Much! 😘",
+    "ILY! 💜",
+    "You Mean Everything To Me! 🩷",
+    "I Love You More! ❤️",
+    "I love you ♾️",
+    "Sending You Hugs! 🫂",
+    "Muaaahhh! 😘💋",
+    "Soooo Much Love! 💖🫶🏻",
+    "I LOVE YOUUU! ❤️‍🩹💜",
+    "사랑해 🩷",
+    "Infinite Love For You! ♾️❤️"
+];
+
+const container = document.getElementById("messages");
+
+function openHeart() {
+
+    document.getElementById("intro").classList.add("hide");
+
+    document.getElementById("loveScreen").classList.add("active");
+
+    if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    }
+
+    createMessages();
+    createHearts();
+}
+
+function createMessages() {
+
+    for (let i = 0; i < 13; i++) {
+
+        const row = document.createElement("div");
+        row.className = "marquee";
+
+        const text = messages[i % messages.length];
+
+        const content = Array.from(
+            {length: 8},
+            () => `<span>${text}</span>`
+        ).join("");
+
+        row.innerHTML = content + content;
+
+        container.appendChild(row);
+    }
+}
+
+function createHearts() {
+
+    const emojis = ["❤️", "💖", "💜", "🩷", "🫶🏻", "😘", "🫂", "❤️‍🩹"];
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating";
+        heart.textContent = emojis[
+            Math.floor(Math.random() * emojis.length)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (18 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+        document.getElementById("loveScreen").appendChild(heart);
+
+        setTimeout(() => heart.remove(), 11000);
+
+    }, 500);
+}
+
+</script>
+
+</body>
+</html>
